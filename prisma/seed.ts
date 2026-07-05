@@ -1,0 +1,255 @@
+import "dotenv/config";
+import { PrismaClient } from "../generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+
+const prisma = new PrismaClient({
+  adapter,
+});
+
+const questions = [
+  {
+    order: 1,
+    topic: "Regla de 3, porcentaje y proporciones",
+    questionType: "Operación directa",
+    text: "Si 5 cuadernos cuestan $20.000, ¿cuánto cuestan 8 cuadernos?",
+    optionA: "$28.000",
+    optionB: "$30.000",
+    optionC: "$32.000",
+    optionD: "$35.000",
+    correctOption: "C",
+  },
+  {
+    order: 2,
+    topic: "Regla de 3, porcentaje y proporciones",
+    questionType: "Operación directa",
+    text: "Calcule el 15% de 240.",
+    optionA: "24",
+    optionB: "30",
+    optionC: "36",
+    optionD: "40",
+    correctOption: "C",
+  },
+  {
+    order: 3,
+    topic: "Regla de 3, porcentaje y proporciones",
+    questionType: "Enfoque en salud",
+    text: "Un medicamento debe diluirse en proporción 1:4. Si se usan 20 mL de medicamento, ¿cuántos mL de diluyente se requieren?",
+    optionA: "40 mL",
+    optionB: "60 mL",
+    optionC: "80 mL",
+    optionD: "100 mL",
+    correctOption: "C",
+  },
+  {
+    order: 4,
+    topic: "Regla de 3, porcentaje y proporciones",
+    questionType: "Enfoque en salud",
+    text: "En una jornada de salud se evaluaron 200 personas. Si el 25% presentó presión arterial elevada, ¿cuántas personas fueron?",
+    optionA: "25",
+    optionB: "40",
+    optionC: "50",
+    optionD: "75",
+    correctOption: "C",
+  },
+  {
+    order: 5,
+    topic: "Logaritmación y potenciación",
+    questionType: "Operación directa",
+    text: "Calcule: 2⁴",
+    optionA: "6",
+    optionB: "8",
+    optionC: "12",
+    optionD: "16",
+    correctOption: "D",
+  },
+  {
+    order: 6,
+    topic: "Logaritmación y potenciación",
+    questionType: "Operación directa",
+    text: "Si 10ˣ = 1000, ¿cuál es el valor de x?",
+    optionA: "2",
+    optionB: "3",
+    optionC: "4",
+    optionD: "10",
+    correctOption: "B",
+  },
+  {
+    order: 7,
+    topic: "Logaritmación y potenciación",
+    questionType: "Enfoque en salud",
+    text: "Una población bacteriana se duplica cada hora. Si inicia con 100 bacterias, ¿cuántas habrá después de 3 horas?",
+    optionA: "300",
+    optionB: "400",
+    optionC: "600",
+    optionD: "800",
+    correctOption: "D",
+  },
+  {
+    order: 8,
+    topic: "Logaritmación y potenciación",
+    questionType: "Enfoque en salud",
+    text: "El pH se calcula con una escala logarítmica. Si una solución tiene pH 7, se considera:",
+    optionA: "Ácida",
+    optionB: "Neutra",
+    optionC: "Básica",
+    optionD: "Concentrada",
+    correctOption: "B",
+  },
+  {
+    order: 9,
+    topic: "Sistema de medición y factores de conversión",
+    questionType: "Operación directa",
+    text: "Convierta 2,5 litros a mililitros.",
+    optionA: "25 mL",
+    optionB: "250 mL",
+    optionC: "2.500 mL",
+    optionD: "25.000 mL",
+    correctOption: "C",
+  },
+  {
+    order: 10,
+    topic: "Sistema de medición y factores de conversión",
+    questionType: "Operación directa",
+    text: "Convierta 3 kilogramos a gramos.",
+    optionA: "30 g",
+    optionB: "300 g",
+    optionC: "3.000 g",
+    optionD: "30.000 g",
+    correctOption: "C",
+  },
+  {
+    order: 11,
+    topic: "Sistema de medición y factores de conversión",
+    questionType: "Enfoque en salud",
+    text: "Una dosis está indicada como 500 mg. ¿A cuántos gramos equivale?",
+    optionA: "0,05 g",
+    optionB: "0,5 g",
+    optionC: "5 g",
+    optionD: "50 g",
+    correctOption: "B",
+  },
+  {
+    order: 12,
+    topic: "Sistema de medición y factores de conversión",
+    questionType: "Enfoque en salud",
+    text: "Un paciente recibe 1,5 L de solución salina. ¿Cuántos mL recibió?",
+    optionA: "150 mL",
+    optionB: "500 mL",
+    optionC: "1.500 mL",
+    optionD: "15.000 mL",
+    correctOption: "C",
+  },
+  {
+    order: 13,
+    topic: "Notación científica",
+    questionType: "Operación directa",
+    text: "Exprese 45.000 en notación científica.",
+    optionA: "4,5 × 10³",
+    optionB: "4,5 × 10⁴",
+    optionC: "45 × 10⁴",
+    optionD: "0,45 × 10⁵",
+    correctOption: "B",
+  },
+  {
+    order: 14,
+    topic: "Notación científica",
+    questionType: "Operación directa",
+    text: "Exprese 3,2 × 10⁵ en forma decimal.",
+    optionA: "3.200",
+    optionB: "32.000",
+    optionC: "320.000",
+    optionD: "3.200.000",
+    correctOption: "C",
+  },
+  {
+    order: 15,
+    topic: "Notación científica",
+    questionType: "Enfoque en salud",
+    text: "Un conteo bacteriano reporta 6.000.000 bacterias/mL. ¿Cuál es su notación científica?",
+    optionA: "6 × 10⁵",
+    optionB: "6 × 10⁶",
+    optionC: "6 × 10⁷",
+    optionD: "60 × 10⁶",
+    correctOption: "B",
+  },
+  {
+    order: 16,
+    topic: "Notación científica",
+    questionType: "Enfoque en salud",
+    text: "Una célula mide aproximadamente 8 × 10⁻⁶ metros. Esto equivale a:",
+    optionA: "0,000008 m",
+    optionB: "0,00008 m",
+    optionC: "0,0008 m",
+    optionD: "0,008 m",
+    correctOption: "A",
+  },
+  {
+    order: 17,
+    topic: "Manejo de calculadora",
+    questionType: "Operación directa",
+    text: "Use la calculadora para resolver: 45 + 18 × 2.",
+    optionA: "81",
+    optionB: "126",
+    optionC: "108",
+    optionD: "63",
+    correctOption: "A",
+  },
+  {
+    order: 18,
+    topic: "Manejo de calculadora",
+    questionType: "Operación directa",
+    text: "Calcule con calculadora: 250 ÷ 5 + 12.",
+    optionA: "29",
+    optionB: "50",
+    optionC: "62",
+    optionD: "74",
+    correctOption: "C",
+  },
+  {
+    order: 19,
+    topic: "Manejo de calculadora",
+    questionType: "Enfoque en salud",
+    text: "Un paciente debe tomar 3 dosis diarias de 250 mg por 7 días. ¿Cuántos mg tomará en total?",
+    optionA: "1.750 mg",
+    optionB: "3.250 mg",
+    optionC: "5.250 mg",
+    optionD: "7.500 mg",
+    correctOption: "C",
+  },
+  {
+    order: 20,
+    topic: "Manejo de calculadora",
+    questionType: "Enfoque en salud",
+    text: "Una solución tiene 500 mL y se administra a 125 mL por hora. ¿Cuántas horas durará?",
+    optionA: "2 horas",
+    optionB: "3 horas",
+    optionC: "4 horas",
+    optionD: "5 horas",
+    correctOption: "C",
+  },
+];
+
+async function main() {
+  for (const question of questions) {
+    await prisma.question.upsert({
+      where: { order: question.order },
+      update: question,
+      create: question,
+    });
+  }
+
+  console.log("Preguntas cargadas correctamente.");
+}
+
+main()
+  .catch((error) => {
+    console.error("Error cargando preguntas:", error);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
