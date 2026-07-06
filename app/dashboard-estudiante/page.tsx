@@ -308,7 +308,12 @@ export default function StudentDashboardPage() {
 
                       <div className="text-sm text-slate-600">
                         <p>
-                          Su respuesta: <strong>{answer.selectedOption}</strong>
+                          Su respuesta:{" "}
+                          <strong>
+                            {answer.selectedOption === "Z"
+                              ? "Sin responder"
+                              : answer.selectedOption}
+                          </strong>
                         </p>
 
                         {!answer.isCorrect && (

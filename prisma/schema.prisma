@@ -8,12 +8,14 @@ datasource db {
 }
 
 model Student {
-  id           Int      @id @default(autoincrement())
-  document     String   @unique
-  passwordHash String
-  createdAt    DateTime @default(now())
+  id               Int       @id @default(autoincrement())
+  document         String    @unique
+  passwordHash     String
+  pretestStartedAt DateTime?
+  pretestExpiresAt DateTime?
+  createdAt        DateTime  @default(now())
 
-  attempts     Attempt[]
+  attempts         Attempt[]
 }
 
 model Question {

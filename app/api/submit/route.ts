@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
   if (!session || session.role !== "student") {
     return NextResponse.json(
       { message: "Sesión de estudiante no válida." },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -32,10 +32,10 @@ export async function POST(request: NextRequest) {
 
   const answers = body.answers as SubmittedAnswer[];
 
-  if (!Array.isArray(answers) || answers.length !== 20) {
+  if (!Array.isArray(answers)) {
     return NextResponse.json(
-      { message: "Debe responder las 20 preguntas." },
-      { status: 400 }
+      { message: "Formato de respuestas no válido." },
+      { status: 400 },
     );
   }
 
@@ -48,17 +48,13 @@ export async function POST(request: NextRequest) {
   if (existingAttempt) {
     return NextResponse.json(
       { message: "Este estudiante ya presentó el pretest." },
-      { status: 409 }
+      { status: 409 },
     );
   }
 
-  const questionIds = answers.map((answer) => answer.questionId);
-
   const questions = await prisma.question.findMany({
-    where: {
-      id: {
-        in: questionIds,
-      },
+    orderBy: {
+      order: "asc",
     },
     select: {
       id: true,
@@ -68,32 +64,37 @@ export async function POST(request: NextRequest) {
 
   if (questions.length !== 20) {
     return NextResponse.json(
-      { message: "Las preguntas enviadas no son válidas." },
-      { status: 400 }
+      { message: "No se encontraron las 20 preguntas del pretest." },
+      { status: 400 },
     );
   }
 
-  const questionMap = new Map(
-    questions.map((question) => [question.id, question])
-  );
+  const submittedAnswerMap = new Map<number, string>();
 
-  let score = 0;
-
-  const answerData = answers.map((answer) => {
-    const question = questionMap.get(answer.questionId);
-
+  for (const answer of answers) {
+    const questionId = Number(answer.questionId);
     const selectedOption = String(answer.selectedOption || "")
       .trim()
       .toUpperCase();
 
-    const isCorrect = question?.correctOption === selectedOption;
+    if (["A", "B", "C", "D"].includes(selectedOption)) {
+      submittedAnswerMap.set(questionId, selectedOption);
+    }
+  }
+
+  let score = 0;
+
+  const answerData = questions.map((question) => {
+    const selectedOption = submittedAnswerMap.get(question.id) || "Z";
+
+    const isCorrect = question.correctOption === selectedOption;
 
     if (isCorrect) {
       score += 1;
     }
 
     return {
-      questionId: answer.questionId,
+      questionId: question.id,
       selectedOption,
       isCorrect,
     };

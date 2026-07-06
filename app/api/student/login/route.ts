@@ -14,21 +14,21 @@ export async function POST(request: NextRequest) {
   if (!document || !password) {
     return NextResponse.json(
       { message: "Debe ingresar CC y contraseña." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   if (document.length < 5) {
     return NextResponse.json(
       { message: "La CC ingresada no parece válida." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   if (password.length < 4) {
     return NextResponse.json(
       { message: "La contraseña debe tener mínimo 4 caracteres." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -46,15 +46,12 @@ export async function POST(request: NextRequest) {
       },
     });
   } else {
-    const validPassword = await bcrypt.compare(
-      password,
-      student.passwordHash
-    );
+    const validPassword = await bcrypt.compare(password, student.passwordHash);
 
     if (!validPassword) {
       return NextResponse.json(
         { message: "La contraseña no coincide con esta CC." },
-        { status: 401 }
+        { status: 401 },
       );
     }
   }
@@ -64,6 +61,31 @@ export async function POST(request: NextRequest) {
       studentId: student.id,
     },
   });
+
+  const TEST_DURATION_MINUTES = 30;
+
+  let pretestStartedAt = student.pretestStartedAt;
+  let pretestExpiresAt = student.pretestExpiresAt;
+
+  if (!existingAttempt && !pretestStartedAt) {
+    const now = new Date();
+    const expiresAt = new Date(
+      now.getTime() + TEST_DURATION_MINUTES * 60 * 1000,
+    );
+
+    student = await prisma.student.update({
+      where: {
+        id: student.id,
+      },
+      data: {
+        pretestStartedAt: now,
+        pretestExpiresAt: expiresAt,
+      },
+    });
+
+    pretestStartedAt = student.pretestStartedAt;
+    pretestExpiresAt = student.pretestExpiresAt;
+  }
 
   const token = createSessionToken({
     role: "student",
@@ -77,6 +99,10 @@ export async function POST(request: NextRequest) {
       document: student.document,
     },
     hasAttempt: Boolean(existingAttempt),
+    pretestStartedAt,
+    pretestExpiresAt,
+    serverNow: new Date(),
+    testDurationMinutes: TEST_DURATION_MINUTES,
   });
 
   response.cookies.set("student_session", token, {

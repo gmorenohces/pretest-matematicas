@@ -124,6 +124,8 @@ exports.Prisma.StudentScalarFieldEnum = {
   id: 'id',
   document: 'document',
   passwordHash: 'passwordHash',
+  pretestStartedAt: 'pretestStartedAt',
+  pretestExpiresAt: 'pretestExpiresAt',
   createdAt: 'createdAt'
 };
 
@@ -165,6 +167,11 @@ exports.Prisma.SortOrder = {
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
 };
 
 

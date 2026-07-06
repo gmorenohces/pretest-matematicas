@@ -22,6 +22,16 @@ type SubmitResult = {
   percentage: number;
 };
 
+function formatTime(totalSeconds: number) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(
+    2,
+    "0",
+  )}`;
+}
+
 export default function PretestPage() {
   const [document, setDocument] = useState("");
   const [password, setPassword] = useState("");
@@ -37,6 +47,10 @@ export default function PretestPage() {
 
   const [error, setError] = useState("");
   const [result, setResult] = useState<SubmitResult | null>(null);
+
+  const [pretestExpiresAt, setPretestExpiresAt] = useState<string | null>(null);
+  const [timeLeftSeconds, setTimeLeftSeconds] = useState<number | null>(null);
+  const [autoSubmitted, setAutoSubmitted] = useState(false);
 
   async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,6 +80,9 @@ export default function PretestPage() {
 
       setIsLogged(true);
       setHasAttempt(Boolean(data.hasAttempt));
+      if (data.pretestExpiresAt) {
+        setPretestExpiresAt(data.pretestExpiresAt);
+      }
     } catch {
       setError("Ocurrió un error al ingresar.");
     } finally {
@@ -100,6 +117,41 @@ export default function PretestPage() {
     loadQuestions();
   }, [isLogged, hasAttempt]);
 
+  useEffect(() => {
+    if (
+      !isLogged ||
+      hasAttempt ||
+      !pretestExpiresAt ||
+      result ||
+      questions.length !== 20
+    ) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      const expiresTime = new Date(pretestExpiresAt).getTime();
+      const now = Date.now();
+
+      const secondsLeft = Math.max(0, Math.floor((expiresTime - now) / 1000));
+
+      setTimeLeftSeconds(secondsLeft);
+
+      if (secondsLeft === 0 && !autoSubmitted) {
+        setAutoSubmitted(true);
+        window.clearInterval(interval);
+        handleSubmit(true);
+      }
+    }, 1000);
+
+    return () => window.clearInterval(interval);
+  }, [
+    isLogged,
+    hasAttempt,
+    pretestExpiresAt,
+    result,
+    autoSubmitted,
+    questions.length,
+  ]);
   function handleAnswerChange(questionId: number, selectedOption: string) {
     setAnswers((previous) => ({
       ...previous,
@@ -107,25 +159,31 @@ export default function PretestPage() {
     }));
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(isAutomatic = false) {
     setError("");
     setResult(null);
 
     if (questions.length !== 20) {
-      setError("No se han cargado todas las preguntas.");
+      setError(
+        isAutomatic
+          ? "El tiempo terminó, pero las preguntas aún no estaban listas. Intente recargar la página."
+          : "No se han cargado todas las preguntas.",
+      );
       return;
     }
 
-    if (Object.keys(answers).length !== 20) {
+    if (!isAutomatic && Object.keys(answers).length !== 20) {
       setError("Debe responder las 20 preguntas antes de enviar.");
       return;
     }
 
-    const confirmSubmit = window.confirm(
-      "¿Está seguro de enviar el pretest? Después de enviarlo no podrá modificar sus respuestas.",
-    );
+    if (!isAutomatic) {
+      const confirmSubmit = window.confirm(
+        "¿Está seguro de enviar el pretest? Después de enviarlo no podrá modificar sus respuestas.",
+      );
 
-    if (!confirmSubmit) return;
+      if (!confirmSubmit) return;
+    }
 
     setSubmitting(true);
 
@@ -150,7 +208,13 @@ export default function PretestPage() {
         return;
       }
 
-      setResult(data);
+      setResult({
+        ...data,
+        message: isAutomatic
+          ? "El tiempo terminó. El pretest fue enviado automáticamente."
+          : data.message,
+      });
+
       setHasAttempt(true);
     } catch {
       setError("Ocurrió un error enviando el pretest.");
@@ -259,7 +323,7 @@ export default function PretestPage() {
             </h1>
 
             <p className="text-slate-600 mb-4">
-              Su resultado fue registrado en el sistema.
+              {result.message || "Su resultado fue registrado en el sistema."}
             </p>
 
             <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-6">
@@ -302,6 +366,11 @@ export default function PretestPage() {
             <div className="mt-4 text-sm text-slate-500">
               Documento registrado: <strong>{document}</strong>
             </div>
+            {timeLeftSeconds !== null && (
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-800 font-semibold">
+                Tiempo restante: {formatTime(timeLeftSeconds)}
+              </div>
+            )}
           </div>
 
           {error && (
@@ -313,6 +382,10 @@ export default function PretestPage() {
           {loadingQuestions ? (
             <div className="bg-white rounded-2xl shadow p-8 text-center text-slate-600">
               Cargando preguntas...
+            </div>
+          ) : questions.length === 0 ? (
+            <div className="bg-white rounded-2xl shadow p-8 text-center text-slate-600">
+              No se encontraron preguntas cargadas.
             </div>
           ) : (
             <div className="space-y-5">
@@ -378,7 +451,7 @@ export default function PretestPage() {
               </p>
 
               <button
-                onClick={handleSubmit}
+                onClick={() => handleSubmit(false)}
                 disabled={submitting || Object.keys(answers).length !== 20}
                 className="bg-emerald-600 text-white rounded-xl px-6 py-3 font-semibold hover:bg-emerald-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
               >

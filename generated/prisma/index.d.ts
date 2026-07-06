@@ -1255,6 +1255,8 @@ export namespace Prisma {
     id: number | null
     document: string | null
     passwordHash: string | null
+    pretestStartedAt: Date | null
+    pretestExpiresAt: Date | null
     createdAt: Date | null
   }
 
@@ -1262,6 +1264,8 @@ export namespace Prisma {
     id: number | null
     document: string | null
     passwordHash: string | null
+    pretestStartedAt: Date | null
+    pretestExpiresAt: Date | null
     createdAt: Date | null
   }
 
@@ -1269,6 +1273,8 @@ export namespace Prisma {
     id: number
     document: number
     passwordHash: number
+    pretestStartedAt: number
+    pretestExpiresAt: number
     createdAt: number
     _all: number
   }
@@ -1286,6 +1292,8 @@ export namespace Prisma {
     id?: true
     document?: true
     passwordHash?: true
+    pretestStartedAt?: true
+    pretestExpiresAt?: true
     createdAt?: true
   }
 
@@ -1293,6 +1301,8 @@ export namespace Prisma {
     id?: true
     document?: true
     passwordHash?: true
+    pretestStartedAt?: true
+    pretestExpiresAt?: true
     createdAt?: true
   }
 
@@ -1300,6 +1310,8 @@ export namespace Prisma {
     id?: true
     document?: true
     passwordHash?: true
+    pretestStartedAt?: true
+    pretestExpiresAt?: true
     createdAt?: true
     _all?: true
   }
@@ -1394,6 +1406,8 @@ export namespace Prisma {
     id: number
     document: string
     passwordHash: string
+    pretestStartedAt: Date | null
+    pretestExpiresAt: Date | null
     createdAt: Date
     _count: StudentCountAggregateOutputType | null
     _avg: StudentAvgAggregateOutputType | null
@@ -1420,6 +1434,8 @@ export namespace Prisma {
     id?: boolean
     document?: boolean
     passwordHash?: boolean
+    pretestStartedAt?: boolean
+    pretestExpiresAt?: boolean
     createdAt?: boolean
     attempts?: boolean | Student$attemptsArgs<ExtArgs>
     _count?: boolean | StudentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1429,6 +1445,8 @@ export namespace Prisma {
     id?: boolean
     document?: boolean
     passwordHash?: boolean
+    pretestStartedAt?: boolean
+    pretestExpiresAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["student"]>
 
@@ -1436,6 +1454,8 @@ export namespace Prisma {
     id?: boolean
     document?: boolean
     passwordHash?: boolean
+    pretestStartedAt?: boolean
+    pretestExpiresAt?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["student"]>
 
@@ -1443,10 +1463,12 @@ export namespace Prisma {
     id?: boolean
     document?: boolean
     passwordHash?: boolean
+    pretestStartedAt?: boolean
+    pretestExpiresAt?: boolean
     createdAt?: boolean
   }
 
-  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "document" | "passwordHash" | "createdAt", ExtArgs["result"]["student"]>
+  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "document" | "passwordHash" | "pretestStartedAt" | "pretestExpiresAt" | "createdAt", ExtArgs["result"]["student"]>
   export type StudentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     attempts?: boolean | Student$attemptsArgs<ExtArgs>
     _count?: boolean | StudentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1463,6 +1485,8 @@ export namespace Prisma {
       id: number
       document: string
       passwordHash: string
+      pretestStartedAt: Date | null
+      pretestExpiresAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["student"]>
     composites: {}
@@ -1891,6 +1915,8 @@ export namespace Prisma {
     readonly id: FieldRef<"Student", 'Int'>
     readonly document: FieldRef<"Student", 'String'>
     readonly passwordHash: FieldRef<"Student", 'String'>
+    readonly pretestStartedAt: FieldRef<"Student", 'DateTime'>
+    readonly pretestExpiresAt: FieldRef<"Student", 'DateTime'>
     readonly createdAt: FieldRef<"Student", 'DateTime'>
   }
     
@@ -5792,6 +5818,8 @@ export namespace Prisma {
     id: 'id',
     document: 'document',
     passwordHash: 'passwordHash',
+    pretestStartedAt: 'pretestStartedAt',
+    pretestExpiresAt: 'pretestExpiresAt',
     createdAt: 'createdAt'
   };
 
@@ -5851,6 +5879,14 @@ export namespace Prisma {
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -5931,6 +5967,8 @@ export namespace Prisma {
     id?: IntFilter<"Student"> | number
     document?: StringFilter<"Student"> | string
     passwordHash?: StringFilter<"Student"> | string
+    pretestStartedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
+    pretestExpiresAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     createdAt?: DateTimeFilter<"Student"> | Date | string
     attempts?: AttemptListRelationFilter
   }
@@ -5939,6 +5977,8 @@ export namespace Prisma {
     id?: SortOrder
     document?: SortOrder
     passwordHash?: SortOrder
+    pretestStartedAt?: SortOrderInput | SortOrder
+    pretestExpiresAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     attempts?: AttemptOrderByRelationAggregateInput
   }
@@ -5950,6 +5990,8 @@ export namespace Prisma {
     OR?: StudentWhereInput[]
     NOT?: StudentWhereInput | StudentWhereInput[]
     passwordHash?: StringFilter<"Student"> | string
+    pretestStartedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
+    pretestExpiresAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     createdAt?: DateTimeFilter<"Student"> | Date | string
     attempts?: AttemptListRelationFilter
   }, "id" | "document">
@@ -5958,6 +6000,8 @@ export namespace Prisma {
     id?: SortOrder
     document?: SortOrder
     passwordHash?: SortOrder
+    pretestStartedAt?: SortOrderInput | SortOrder
+    pretestExpiresAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: StudentCountOrderByAggregateInput
     _avg?: StudentAvgOrderByAggregateInput
@@ -5973,6 +6017,8 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Student"> | number
     document?: StringWithAggregatesFilter<"Student"> | string
     passwordHash?: StringWithAggregatesFilter<"Student"> | string
+    pretestStartedAt?: DateTimeNullableWithAggregatesFilter<"Student"> | Date | string | null
+    pretestExpiresAt?: DateTimeNullableWithAggregatesFilter<"Student"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Student"> | Date | string
   }
 
@@ -6186,6 +6232,8 @@ export namespace Prisma {
   export type StudentCreateInput = {
     document: string
     passwordHash: string
+    pretestStartedAt?: Date | string | null
+    pretestExpiresAt?: Date | string | null
     createdAt?: Date | string
     attempts?: AttemptCreateNestedManyWithoutStudentInput
   }
@@ -6194,6 +6242,8 @@ export namespace Prisma {
     id?: number
     document: string
     passwordHash: string
+    pretestStartedAt?: Date | string | null
+    pretestExpiresAt?: Date | string | null
     createdAt?: Date | string
     attempts?: AttemptUncheckedCreateNestedManyWithoutStudentInput
   }
@@ -6201,6 +6251,8 @@ export namespace Prisma {
   export type StudentUpdateInput = {
     document?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    pretestStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pretestExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     attempts?: AttemptUpdateManyWithoutStudentNestedInput
   }
@@ -6209,6 +6261,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     document?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    pretestStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pretestExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     attempts?: AttemptUncheckedUpdateManyWithoutStudentNestedInput
   }
@@ -6217,12 +6271,16 @@ export namespace Prisma {
     id?: number
     document: string
     passwordHash: string
+    pretestStartedAt?: Date | string | null
+    pretestExpiresAt?: Date | string | null
     createdAt?: Date | string
   }
 
   export type StudentUpdateManyMutationInput = {
     document?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    pretestStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pretestExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6230,6 +6288,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     document?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    pretestStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pretestExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6465,6 +6525,17 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -6482,6 +6553,11 @@ export namespace Prisma {
     none?: AttemptWhereInput
   }
 
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type AttemptOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -6490,6 +6566,8 @@ export namespace Prisma {
     id?: SortOrder
     document?: SortOrder
     passwordHash?: SortOrder
+    pretestStartedAt?: SortOrder
+    pretestExpiresAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -6501,6 +6579,8 @@ export namespace Prisma {
     id?: SortOrder
     document?: SortOrder
     passwordHash?: SortOrder
+    pretestStartedAt?: SortOrder
+    pretestExpiresAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -6508,6 +6588,8 @@ export namespace Prisma {
     id?: SortOrder
     document?: SortOrder
     passwordHash?: SortOrder
+    pretestStartedAt?: SortOrder
+    pretestExpiresAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -6547,6 +6629,20 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -6774,6 +6870,10 @@ export namespace Prisma {
     set?: string
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -6977,6 +7077,17 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -7030,6 +7141,31 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -7183,6 +7319,8 @@ export namespace Prisma {
   export type StudentCreateWithoutAttemptsInput = {
     document: string
     passwordHash: string
+    pretestStartedAt?: Date | string | null
+    pretestExpiresAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -7190,6 +7328,8 @@ export namespace Prisma {
     id?: number
     document: string
     passwordHash: string
+    pretestStartedAt?: Date | string | null
+    pretestExpiresAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -7235,6 +7375,8 @@ export namespace Prisma {
   export type StudentUpdateWithoutAttemptsInput = {
     document?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    pretestStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pretestExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -7242,6 +7384,8 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     document?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    pretestStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pretestExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
