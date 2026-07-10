@@ -4,6 +4,22 @@ import { prisma } from "@/lib/prisma";
 export const runtime = "nodejs";
 
 export async function GET() {
+  const examControl = await prisma.examControl.findUnique({
+    where: {
+      key: "MAIN",
+    },
+  });
+
+  if (!examControl?.isActive) {
+    return NextResponse.json(
+      {
+        message:
+          "El test final aún no está activo. Espere la indicación del docente.",
+      },
+      { status: 403 }
+    );
+  }
+
   const questions = await prisma.question.findMany({
     orderBy: {
       order: "asc",

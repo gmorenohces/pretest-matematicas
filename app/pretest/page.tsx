@@ -179,7 +179,7 @@ export default function PretestPage() {
 
     if (!isAutomatic) {
       const confirmSubmit = window.confirm(
-        "¿Está seguro de enviar el pretest? Después de enviarlo no podrá modificar sus respuestas.",
+        "¿Está seguro de enviar el test final? Después de enviarlo no podrá modificar sus respuestas.",
       );
 
       if (!confirmSubmit) return;
@@ -204,20 +204,20 @@ export default function PretestPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "No fue posible enviar el pretest.");
+        setError(data.message || "No fue posible enviar el test final.");
         return;
       }
 
       setResult({
         ...data,
         message: isAutomatic
-          ? "El tiempo terminó. El pretest fue enviado automáticamente."
+          ? "El tiempo terminó. El test final fue enviado automáticamente."
           : data.message,
       });
 
       setHasAttempt(true);
     } catch {
-      setError("Ocurrió un error enviando el pretest.");
+      setError("Ocurrió un error enviando el test final.");
     } finally {
       setSubmitting(false);
     }
@@ -230,12 +230,12 @@ export default function PretestPage() {
         <main className="min-h-screen bg-slate-100 flex items-center justify-center px-6">
           <section className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8">
             <h1 className="text-2xl font-bold text-slate-800 mb-2">
-              Pretest diagnóstico
+              Test Final Matemáticas
             </h1>
 
             <p className="text-slate-600 mb-6">
               Ingrese su número de documento y una contraseña para presentar el
-              pretest.
+              test final.
             </p>
 
             {error && (
@@ -276,7 +276,7 @@ export default function PretestPage() {
                 disabled={loading}
                 className="w-full bg-blue-700 text-white rounded-xl px-4 py-3 font-semibold hover:bg-blue-800 transition disabled:opacity-60"
               >
-                {loading ? "Ingresando..." : "Ingresar al pretest"}
+                {loading ? "Ingresando..." : "Ingresar al test final"}
               </button>
             </form>
           </section>
@@ -292,7 +292,7 @@ export default function PretestPage() {
         <main className="min-h-screen bg-slate-100 flex items-center justify-center px-6">
           <section className="max-w-lg w-full bg-white rounded-2xl shadow-lg p-8 text-center">
             <h1 className="text-2xl font-bold text-slate-800 mb-4">
-              Pretest ya presentado
+              Test final ya presentado
             </h1>
 
             <p className="text-slate-600 mb-6">
@@ -319,7 +319,7 @@ export default function PretestPage() {
         <main className="min-h-screen bg-slate-100 flex items-center justify-center px-6">
           <section className="max-w-lg w-full bg-white rounded-2xl shadow-lg p-8 text-center">
             <h1 className="text-2xl font-bold text-slate-800 mb-4">
-              Pretest enviado correctamente
+              Test final enviado correctamente
             </h1>
 
             <p className="text-slate-600 mb-4">
@@ -355,7 +355,7 @@ export default function PretestPage() {
         <section className="max-w-5xl mx-auto">
           <div className="bg-white rounded-2xl shadow p-6 mb-6">
             <h1 className="text-2xl font-bold text-slate-800 mb-2">
-              Pretest diagnóstico
+              Test Final Matemáticas
             </h1>
 
             <p className="text-slate-600">
@@ -455,7 +455,7 @@ export default function PretestPage() {
                 disabled={submitting || Object.keys(answers).length !== 20}
                 className="bg-emerald-600 text-white rounded-xl px-6 py-3 font-semibold hover:bg-emerald-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {submitting ? "Enviando..." : "Enviar pretest"}
+                {submitting ? "Enviando..." : "Enviar test final"}
               </button>
             </div>
           </div>

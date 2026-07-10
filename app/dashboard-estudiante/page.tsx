@@ -142,7 +142,7 @@ export default function StudentDashboardPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   className="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-600"
-                  placeholder="Contraseña usada en el pretest"
+                  placeholder="Contraseña usada en el test final"
                 />
               </div>
 
@@ -183,14 +183,14 @@ export default function StudentDashboardPage() {
               </h1>
 
               <p className="text-slate-600 mb-6">
-                Aún no se encontró un pretest enviado para este documento.
+                Aún no se encontró un test final enviado para este documento.
               </p>
 
               <a
                 href="/pretest"
                 className="inline-block bg-blue-700 text-white rounded-xl px-6 py-3 font-semibold hover:bg-blue-800 transition"
               >
-                Presentar pretest
+                Presentar test final
               </a>
             </div>
           ) : (

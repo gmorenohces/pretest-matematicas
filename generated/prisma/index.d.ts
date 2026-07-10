@@ -33,6 +33,11 @@ export type Attempt = $Result.DefaultSelection<Prisma.$AttemptPayload>
  * 
  */
 export type Answer = $Result.DefaultSelection<Prisma.$AnswerPayload>
+/**
+ * Model ExamControl
+ * 
+ */
+export type ExamControl = $Result.DefaultSelection<Prisma.$ExamControlPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -194,6 +199,16 @@ export class PrismaClient<
     * ```
     */
   get answer(): Prisma.AnswerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.examControl`: Exposes CRUD operations for the **ExamControl** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExamControls
+    * const examControls = await prisma.examControl.findMany()
+    * ```
+    */
+  get examControl(): Prisma.ExamControlDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -631,7 +646,8 @@ export namespace Prisma {
     Student: 'Student',
     Question: 'Question',
     Attempt: 'Attempt',
-    Answer: 'Answer'
+    Answer: 'Answer',
+    ExamControl: 'ExamControl'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -647,7 +663,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "student" | "question" | "attempt" | "answer"
+      modelProps: "student" | "question" | "attempt" | "answer" | "examControl"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -947,6 +963,80 @@ export namespace Prisma {
           }
         }
       }
+      ExamControl: {
+        payload: Prisma.$ExamControlPayload<ExtArgs>
+        fields: Prisma.ExamControlFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExamControlFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExamControlFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>
+          }
+          findFirst: {
+            args: Prisma.ExamControlFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExamControlFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>
+          }
+          findMany: {
+            args: Prisma.ExamControlFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>[]
+          }
+          create: {
+            args: Prisma.ExamControlCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>
+          }
+          createMany: {
+            args: Prisma.ExamControlCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ExamControlCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>[]
+          }
+          delete: {
+            args: Prisma.ExamControlDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>
+          }
+          update: {
+            args: Prisma.ExamControlUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExamControlDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExamControlUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ExamControlUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>[]
+          }
+          upsert: {
+            args: Prisma.ExamControlUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExamControlPayload>
+          }
+          aggregate: {
+            args: Prisma.ExamControlAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExamControl>
+          }
+          groupBy: {
+            args: Prisma.ExamControlGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExamControlGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExamControlCountArgs<ExtArgs>
+            result: $Utils.Optional<ExamControlCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1059,6 +1149,7 @@ export namespace Prisma {
     question?: QuestionOmit
     attempt?: AttemptOmit
     answer?: AnswerOmit
+    examControl?: ExamControlOmit
   }
 
   /* Types for Logging */
@@ -5801,6 +5892,1019 @@ export namespace Prisma {
 
 
   /**
+   * Model ExamControl
+   */
+
+  export type AggregateExamControl = {
+    _count: ExamControlCountAggregateOutputType | null
+    _min: ExamControlMinAggregateOutputType | null
+    _max: ExamControlMaxAggregateOutputType | null
+  }
+
+  export type ExamControlMinAggregateOutputType = {
+    key: string | null
+    title: string | null
+    isActive: boolean | null
+    activatedAt: Date | null
+    updatedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type ExamControlMaxAggregateOutputType = {
+    key: string | null
+    title: string | null
+    isActive: boolean | null
+    activatedAt: Date | null
+    updatedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type ExamControlCountAggregateOutputType = {
+    key: number
+    title: number
+    isActive: number
+    activatedAt: number
+    updatedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ExamControlMinAggregateInputType = {
+    key?: true
+    title?: true
+    isActive?: true
+    activatedAt?: true
+    updatedAt?: true
+    createdAt?: true
+  }
+
+  export type ExamControlMaxAggregateInputType = {
+    key?: true
+    title?: true
+    isActive?: true
+    activatedAt?: true
+    updatedAt?: true
+    createdAt?: true
+  }
+
+  export type ExamControlCountAggregateInputType = {
+    key?: true
+    title?: true
+    isActive?: true
+    activatedAt?: true
+    updatedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ExamControlAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExamControl to aggregate.
+     */
+    where?: ExamControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamControls to fetch.
+     */
+    orderBy?: ExamControlOrderByWithRelationInput | ExamControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExamControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExamControls
+    **/
+    _count?: true | ExamControlCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExamControlMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExamControlMaxAggregateInputType
+  }
+
+  export type GetExamControlAggregateType<T extends ExamControlAggregateArgs> = {
+        [P in keyof T & keyof AggregateExamControl]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExamControl[P]>
+      : GetScalarType<T[P], AggregateExamControl[P]>
+  }
+
+
+
+
+  export type ExamControlGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExamControlWhereInput
+    orderBy?: ExamControlOrderByWithAggregationInput | ExamControlOrderByWithAggregationInput[]
+    by: ExamControlScalarFieldEnum[] | ExamControlScalarFieldEnum
+    having?: ExamControlScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExamControlCountAggregateInputType | true
+    _min?: ExamControlMinAggregateInputType
+    _max?: ExamControlMaxAggregateInputType
+  }
+
+  export type ExamControlGroupByOutputType = {
+    key: string
+    title: string
+    isActive: boolean
+    activatedAt: Date | null
+    updatedAt: Date
+    createdAt: Date
+    _count: ExamControlCountAggregateOutputType | null
+    _min: ExamControlMinAggregateOutputType | null
+    _max: ExamControlMaxAggregateOutputType | null
+  }
+
+  type GetExamControlGroupByPayload<T extends ExamControlGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExamControlGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExamControlGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExamControlGroupByOutputType[P]>
+            : GetScalarType<T[P], ExamControlGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExamControlSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    title?: boolean
+    isActive?: boolean
+    activatedAt?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["examControl"]>
+
+  export type ExamControlSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    title?: boolean
+    isActive?: boolean
+    activatedAt?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["examControl"]>
+
+  export type ExamControlSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    title?: boolean
+    isActive?: boolean
+    activatedAt?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["examControl"]>
+
+  export type ExamControlSelectScalar = {
+    key?: boolean
+    title?: boolean
+    isActive?: boolean
+    activatedAt?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type ExamControlOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "title" | "isActive" | "activatedAt" | "updatedAt" | "createdAt", ExtArgs["result"]["examControl"]>
+
+  export type $ExamControlPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExamControl"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      title: string
+      isActive: boolean
+      activatedAt: Date | null
+      updatedAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["examControl"]>
+    composites: {}
+  }
+
+  type ExamControlGetPayload<S extends boolean | null | undefined | ExamControlDefaultArgs> = $Result.GetResult<Prisma.$ExamControlPayload, S>
+
+  type ExamControlCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExamControlFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExamControlCountAggregateInputType | true
+    }
+
+  export interface ExamControlDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExamControl'], meta: { name: 'ExamControl' } }
+    /**
+     * Find zero or one ExamControl that matches the filter.
+     * @param {ExamControlFindUniqueArgs} args - Arguments to find a ExamControl
+     * @example
+     * // Get one ExamControl
+     * const examControl = await prisma.examControl.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExamControlFindUniqueArgs>(args: SelectSubset<T, ExamControlFindUniqueArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExamControl that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExamControlFindUniqueOrThrowArgs} args - Arguments to find a ExamControl
+     * @example
+     * // Get one ExamControl
+     * const examControl = await prisma.examControl.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExamControlFindUniqueOrThrowArgs>(args: SelectSubset<T, ExamControlFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExamControl that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlFindFirstArgs} args - Arguments to find a ExamControl
+     * @example
+     * // Get one ExamControl
+     * const examControl = await prisma.examControl.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExamControlFindFirstArgs>(args?: SelectSubset<T, ExamControlFindFirstArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExamControl that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlFindFirstOrThrowArgs} args - Arguments to find a ExamControl
+     * @example
+     * // Get one ExamControl
+     * const examControl = await prisma.examControl.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExamControlFindFirstOrThrowArgs>(args?: SelectSubset<T, ExamControlFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExamControls that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExamControls
+     * const examControls = await prisma.examControl.findMany()
+     * 
+     * // Get first 10 ExamControls
+     * const examControls = await prisma.examControl.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const examControlWithKeyOnly = await prisma.examControl.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends ExamControlFindManyArgs>(args?: SelectSubset<T, ExamControlFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExamControl.
+     * @param {ExamControlCreateArgs} args - Arguments to create a ExamControl.
+     * @example
+     * // Create one ExamControl
+     * const ExamControl = await prisma.examControl.create({
+     *   data: {
+     *     // ... data to create a ExamControl
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExamControlCreateArgs>(args: SelectSubset<T, ExamControlCreateArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExamControls.
+     * @param {ExamControlCreateManyArgs} args - Arguments to create many ExamControls.
+     * @example
+     * // Create many ExamControls
+     * const examControl = await prisma.examControl.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExamControlCreateManyArgs>(args?: SelectSubset<T, ExamControlCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ExamControls and returns the data saved in the database.
+     * @param {ExamControlCreateManyAndReturnArgs} args - Arguments to create many ExamControls.
+     * @example
+     * // Create many ExamControls
+     * const examControl = await prisma.examControl.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ExamControls and only return the `key`
+     * const examControlWithKeyOnly = await prisma.examControl.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ExamControlCreateManyAndReturnArgs>(args?: SelectSubset<T, ExamControlCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ExamControl.
+     * @param {ExamControlDeleteArgs} args - Arguments to delete one ExamControl.
+     * @example
+     * // Delete one ExamControl
+     * const ExamControl = await prisma.examControl.delete({
+     *   where: {
+     *     // ... filter to delete one ExamControl
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExamControlDeleteArgs>(args: SelectSubset<T, ExamControlDeleteArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExamControl.
+     * @param {ExamControlUpdateArgs} args - Arguments to update one ExamControl.
+     * @example
+     * // Update one ExamControl
+     * const examControl = await prisma.examControl.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExamControlUpdateArgs>(args: SelectSubset<T, ExamControlUpdateArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExamControls.
+     * @param {ExamControlDeleteManyArgs} args - Arguments to filter ExamControls to delete.
+     * @example
+     * // Delete a few ExamControls
+     * const { count } = await prisma.examControl.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExamControlDeleteManyArgs>(args?: SelectSubset<T, ExamControlDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExamControls.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExamControls
+     * const examControl = await prisma.examControl.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExamControlUpdateManyArgs>(args: SelectSubset<T, ExamControlUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExamControls and returns the data updated in the database.
+     * @param {ExamControlUpdateManyAndReturnArgs} args - Arguments to update many ExamControls.
+     * @example
+     * // Update many ExamControls
+     * const examControl = await prisma.examControl.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ExamControls and only return the `key`
+     * const examControlWithKeyOnly = await prisma.examControl.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ExamControlUpdateManyAndReturnArgs>(args: SelectSubset<T, ExamControlUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ExamControl.
+     * @param {ExamControlUpsertArgs} args - Arguments to update or create a ExamControl.
+     * @example
+     * // Update or create a ExamControl
+     * const examControl = await prisma.examControl.upsert({
+     *   create: {
+     *     // ... data to create a ExamControl
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExamControl we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExamControlUpsertArgs>(args: SelectSubset<T, ExamControlUpsertArgs<ExtArgs>>): Prisma__ExamControlClient<$Result.GetResult<Prisma.$ExamControlPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExamControls.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlCountArgs} args - Arguments to filter ExamControls to count.
+     * @example
+     * // Count the number of ExamControls
+     * const count = await prisma.examControl.count({
+     *   where: {
+     *     // ... the filter for the ExamControls we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExamControlCountArgs>(
+      args?: Subset<T, ExamControlCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExamControlCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExamControl.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExamControlAggregateArgs>(args: Subset<T, ExamControlAggregateArgs>): Prisma.PrismaPromise<GetExamControlAggregateType<T>>
+
+    /**
+     * Group by ExamControl.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExamControlGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExamControlGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExamControlGroupByArgs['orderBy'] }
+        : { orderBy?: ExamControlGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExamControlGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExamControlGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExamControl model
+   */
+  readonly fields: ExamControlFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExamControl.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExamControlClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExamControl model
+   */
+  interface ExamControlFieldRefs {
+    readonly key: FieldRef<"ExamControl", 'String'>
+    readonly title: FieldRef<"ExamControl", 'String'>
+    readonly isActive: FieldRef<"ExamControl", 'Boolean'>
+    readonly activatedAt: FieldRef<"ExamControl", 'DateTime'>
+    readonly updatedAt: FieldRef<"ExamControl", 'DateTime'>
+    readonly createdAt: FieldRef<"ExamControl", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExamControl findUnique
+   */
+  export type ExamControlFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ExamControl to fetch.
+     */
+    where: ExamControlWhereUniqueInput
+  }
+
+  /**
+   * ExamControl findUniqueOrThrow
+   */
+  export type ExamControlFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ExamControl to fetch.
+     */
+    where: ExamControlWhereUniqueInput
+  }
+
+  /**
+   * ExamControl findFirst
+   */
+  export type ExamControlFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ExamControl to fetch.
+     */
+    where?: ExamControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamControls to fetch.
+     */
+    orderBy?: ExamControlOrderByWithRelationInput | ExamControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExamControls.
+     */
+    cursor?: ExamControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamControls.
+     */
+    distinct?: ExamControlScalarFieldEnum | ExamControlScalarFieldEnum[]
+  }
+
+  /**
+   * ExamControl findFirstOrThrow
+   */
+  export type ExamControlFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ExamControl to fetch.
+     */
+    where?: ExamControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamControls to fetch.
+     */
+    orderBy?: ExamControlOrderByWithRelationInput | ExamControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExamControls.
+     */
+    cursor?: ExamControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamControls.
+     */
+    distinct?: ExamControlScalarFieldEnum | ExamControlScalarFieldEnum[]
+  }
+
+  /**
+   * ExamControl findMany
+   */
+  export type ExamControlFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * Filter, which ExamControls to fetch.
+     */
+    where?: ExamControlWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExamControls to fetch.
+     */
+    orderBy?: ExamControlOrderByWithRelationInput | ExamControlOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExamControls.
+     */
+    cursor?: ExamControlWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExamControls from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExamControls.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExamControls.
+     */
+    distinct?: ExamControlScalarFieldEnum | ExamControlScalarFieldEnum[]
+  }
+
+  /**
+   * ExamControl create
+   */
+  export type ExamControlCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ExamControl.
+     */
+    data: XOR<ExamControlCreateInput, ExamControlUncheckedCreateInput>
+  }
+
+  /**
+   * ExamControl createMany
+   */
+  export type ExamControlCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExamControls.
+     */
+    data: ExamControlCreateManyInput | ExamControlCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExamControl createManyAndReturn
+   */
+  export type ExamControlCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * The data used to create many ExamControls.
+     */
+    data: ExamControlCreateManyInput | ExamControlCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExamControl update
+   */
+  export type ExamControlUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ExamControl.
+     */
+    data: XOR<ExamControlUpdateInput, ExamControlUncheckedUpdateInput>
+    /**
+     * Choose, which ExamControl to update.
+     */
+    where: ExamControlWhereUniqueInput
+  }
+
+  /**
+   * ExamControl updateMany
+   */
+  export type ExamControlUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExamControls.
+     */
+    data: XOR<ExamControlUpdateManyMutationInput, ExamControlUncheckedUpdateManyInput>
+    /**
+     * Filter which ExamControls to update
+     */
+    where?: ExamControlWhereInput
+    /**
+     * Limit how many ExamControls to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamControl updateManyAndReturn
+   */
+  export type ExamControlUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * The data used to update ExamControls.
+     */
+    data: XOR<ExamControlUpdateManyMutationInput, ExamControlUncheckedUpdateManyInput>
+    /**
+     * Filter which ExamControls to update
+     */
+    where?: ExamControlWhereInput
+    /**
+     * Limit how many ExamControls to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamControl upsert
+   */
+  export type ExamControlUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ExamControl to update in case it exists.
+     */
+    where: ExamControlWhereUniqueInput
+    /**
+     * In case the ExamControl found by the `where` argument doesn't exist, create a new ExamControl with this data.
+     */
+    create: XOR<ExamControlCreateInput, ExamControlUncheckedCreateInput>
+    /**
+     * In case the ExamControl was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExamControlUpdateInput, ExamControlUncheckedUpdateInput>
+  }
+
+  /**
+   * ExamControl delete
+   */
+  export type ExamControlDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+    /**
+     * Filter which ExamControl to delete.
+     */
+    where: ExamControlWhereUniqueInput
+  }
+
+  /**
+   * ExamControl deleteMany
+   */
+  export type ExamControlDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExamControls to delete
+     */
+    where?: ExamControlWhereInput
+    /**
+     * Limit how many ExamControls to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExamControl without action
+   */
+  export type ExamControlDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamControl
+     */
+    select?: ExamControlSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamControl
+     */
+    omit?: ExamControlOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5863,6 +6967,18 @@ export namespace Prisma {
   };
 
   export type AnswerScalarFieldEnum = (typeof AnswerScalarFieldEnum)[keyof typeof AnswerScalarFieldEnum]
+
+
+  export const ExamControlScalarFieldEnum: {
+    key: 'key',
+    title: 'title',
+    isActive: 'isActive',
+    activatedAt: 'activatedAt',
+    updatedAt: 'updatedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type ExamControlScalarFieldEnum = (typeof ExamControlScalarFieldEnum)[keyof typeof ExamControlScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6229,6 +7345,63 @@ export namespace Prisma {
     isCorrect?: BoolWithAggregatesFilter<"Answer"> | boolean
   }
 
+  export type ExamControlWhereInput = {
+    AND?: ExamControlWhereInput | ExamControlWhereInput[]
+    OR?: ExamControlWhereInput[]
+    NOT?: ExamControlWhereInput | ExamControlWhereInput[]
+    key?: StringFilter<"ExamControl"> | string
+    title?: StringFilter<"ExamControl"> | string
+    isActive?: BoolFilter<"ExamControl"> | boolean
+    activatedAt?: DateTimeNullableFilter<"ExamControl"> | Date | string | null
+    updatedAt?: DateTimeFilter<"ExamControl"> | Date | string
+    createdAt?: DateTimeFilter<"ExamControl"> | Date | string
+  }
+
+  export type ExamControlOrderByWithRelationInput = {
+    key?: SortOrder
+    title?: SortOrder
+    isActive?: SortOrder
+    activatedAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExamControlWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: ExamControlWhereInput | ExamControlWhereInput[]
+    OR?: ExamControlWhereInput[]
+    NOT?: ExamControlWhereInput | ExamControlWhereInput[]
+    title?: StringFilter<"ExamControl"> | string
+    isActive?: BoolFilter<"ExamControl"> | boolean
+    activatedAt?: DateTimeNullableFilter<"ExamControl"> | Date | string | null
+    updatedAt?: DateTimeFilter<"ExamControl"> | Date | string
+    createdAt?: DateTimeFilter<"ExamControl"> | Date | string
+  }, "key">
+
+  export type ExamControlOrderByWithAggregationInput = {
+    key?: SortOrder
+    title?: SortOrder
+    isActive?: SortOrder
+    activatedAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: ExamControlCountOrderByAggregateInput
+    _max?: ExamControlMaxOrderByAggregateInput
+    _min?: ExamControlMinOrderByAggregateInput
+  }
+
+  export type ExamControlScalarWhereWithAggregatesInput = {
+    AND?: ExamControlScalarWhereWithAggregatesInput | ExamControlScalarWhereWithAggregatesInput[]
+    OR?: ExamControlScalarWhereWithAggregatesInput[]
+    NOT?: ExamControlScalarWhereWithAggregatesInput | ExamControlScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"ExamControl"> | string
+    title?: StringWithAggregatesFilter<"ExamControl"> | string
+    isActive?: BoolWithAggregatesFilter<"ExamControl"> | boolean
+    activatedAt?: DateTimeNullableWithAggregatesFilter<"ExamControl"> | Date | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"ExamControl"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"ExamControl"> | Date | string
+  }
+
   export type StudentCreateInput = {
     document: string
     passwordHash: string
@@ -6497,6 +7670,69 @@ export namespace Prisma {
     questionId?: IntFieldUpdateOperationsInput | number
     selectedOption?: StringFieldUpdateOperationsInput | string
     isCorrect?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ExamControlCreateInput = {
+    key: string
+    title?: string
+    isActive?: boolean
+    activatedAt?: Date | string | null
+    updatedAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type ExamControlUncheckedCreateInput = {
+    key: string
+    title?: string
+    isActive?: boolean
+    activatedAt?: Date | string | null
+    updatedAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type ExamControlUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamControlUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamControlCreateManyInput = {
+    key: string
+    title?: string
+    isActive?: boolean
+    activatedAt?: Date | string | null
+    updatedAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type ExamControlUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExamControlUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    activatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -6850,6 +8086,33 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type ExamControlCountOrderByAggregateInput = {
+    key?: SortOrder
+    title?: SortOrder
+    isActive?: SortOrder
+    activatedAt?: SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExamControlMaxOrderByAggregateInput = {
+    key?: SortOrder
+    title?: SortOrder
+    isActive?: SortOrder
+    activatedAt?: SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExamControlMinOrderByAggregateInput = {
+    key?: SortOrder
+    title?: SortOrder
+    isActive?: SortOrder
+    activatedAt?: SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type AttemptCreateNestedManyWithoutStudentInput = {

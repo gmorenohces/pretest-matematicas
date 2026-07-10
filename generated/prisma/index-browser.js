@@ -159,6 +159,15 @@ exports.Prisma.AnswerScalarFieldEnum = {
   isCorrect: 'isCorrect'
 };
 
+exports.Prisma.ExamControlScalarFieldEnum = {
+  key: 'key',
+  title: 'title',
+  isActive: 'isActive',
+  activatedAt: 'activatedAt',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -179,7 +188,8 @@ exports.Prisma.ModelName = {
   Student: 'Student',
   Question: 'Question',
   Attempt: 'Attempt',
-  Answer: 'Answer'
+  Answer: 'Answer',
+  ExamControl: 'ExamControl'
 };
 
 /**

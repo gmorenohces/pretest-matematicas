@@ -3,7 +3,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-slate-100 flex items-center justify-center px-6">
       <section className="max-w-3xl w-full bg-white rounded-2xl shadow-lg p-8 text-center">
         <h1 className="text-3xl font-bold text-slate-800 mb-4">
-          Pretest Diagnóstico
+          Test Final - Matemáticas Aplicadas
         </h1>
 
         <p className="text-slate-600 mb-8">
@@ -16,7 +16,7 @@ export default function HomePage() {
             href="/pretest"
             className="bg-blue-700 text-white px-6 py-4 rounded-xl font-semibold hover:bg-blue-800 transition"
           >
-            Presentar pretest
+            Presentar Test Final
           </a>
 
           <a

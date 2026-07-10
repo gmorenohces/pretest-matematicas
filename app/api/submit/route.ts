@@ -28,6 +28,21 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const examControl = await prisma.examControl.findUnique({
+    where: {
+      key: "MAIN",
+    },
+  });
+
+  if (!examControl?.isActive) {
+    return NextResponse.json(
+      {
+        message: "El test final no está activo para recibir respuestas.",
+      },
+      { status: 403 },
+    );
+  }
+
   const body = await request.json();
 
   const answers = body.answers as SubmittedAnswer[];
@@ -47,7 +62,7 @@ export async function POST(request: NextRequest) {
 
   if (existingAttempt) {
     return NextResponse.json(
-      { message: "Este estudiante ya presentó el pretest." },
+      { message: "Este estudiante ya presentó el test final." },
       { status: 409 },
     );
   }
@@ -64,7 +79,7 @@ export async function POST(request: NextRequest) {
 
   if (questions.length !== 20) {
     return NextResponse.json(
-      { message: "No se encontraron las 20 preguntas del pretest." },
+      { message: "No se encontraron las 20 preguntas del test final." },
       { status: 400 },
     );
   }
@@ -115,7 +130,7 @@ export async function POST(request: NextRequest) {
   });
 
   return NextResponse.json({
-    message: "Pretest enviado correctamente.",
+    message: "Test final enviado correctamente.",
     attemptId: attempt.id,
     score,
     total: 20,

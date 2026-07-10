@@ -32,6 +32,22 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const examControl = await prisma.examControl.findUnique({
+    where: {
+      key: "MAIN",
+    },
+  });
+
+  if (!examControl?.isActive) {
+    return NextResponse.json(
+      {
+        message:
+          "El test final aún no está activo. Espere la indicación del docente.",
+      },
+      { status: 403 },
+    );
+  }
+
   let student = await prisma.student.findUnique({
     where: { document },
   });

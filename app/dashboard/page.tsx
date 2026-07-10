@@ -46,6 +46,9 @@ export default function DashboardPage() {
   const [loadingStats, setLoadingStats] = useState(false);
   const [error, setError] = useState("");
 
+  const [examActive, setExamActive] = useState(false);
+  const [loadingExamControl, setLoadingExamControl] = useState(false);
+
   async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -72,6 +75,7 @@ export default function DashboardPage() {
 
       setIsLogged(true);
       await loadStats();
+      await loadExamControl();
     } catch {
       setError("Ocurrió un error al ingresar.");
     } finally {
@@ -100,6 +104,59 @@ export default function DashboardPage() {
     }
   }
 
+  async function loadExamControl() {
+    try {
+      const response = await fetch("/api/dashboard/exam-control");
+      const data = await response.json();
+
+      if (response.ok) {
+        setExamActive(Boolean(data.control?.isActive));
+      }
+    } catch {
+      console.error("No fue posible consultar el estado del test final.");
+    }
+  }
+
+  async function toggleExamControl() {
+    const confirmMessage = examActive
+      ? "¿Desea desactivar el test final? Los estudiantes ya no podrán ingresar ni enviar respuestas."
+      : "¿Desea activar el test final para los estudiantes? Desde ese momento podrán ingresar y responder.";
+
+    const confirmAction = window.confirm(confirmMessage);
+
+    if (!confirmAction) return;
+
+    setLoadingExamControl(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/dashboard/exam-control", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          isActive: !examActive,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(
+          data.message || "No fue posible actualizar el estado del test final.",
+        );
+        return;
+      }
+
+      setExamActive(Boolean(data.control?.isActive));
+    } catch {
+      setError("Ocurrió un error actualizando el estado del test final.");
+    } finally {
+      setLoadingExamControl(false);
+    }
+  }
+
   if (!isLogged) {
     return (
       <>
@@ -111,8 +168,8 @@ export default function DashboardPage() {
             </h1>
 
             <p className="text-slate-600 mb-6">
-              Ingrese la clave docente para consultar los resultados del
-              pretest.
+              Ingrese la clave docente para consultar los resultados del test
+              final.
             </p>
 
             {error && (
@@ -162,17 +219,45 @@ export default function DashboardPage() {
               </h1>
 
               <p className="text-slate-600">
-                Resultados generales e individuales del pretest diagnóstico.
+                Resultados generales e individuales del Test Final Matemáticas.
               </p>
             </div>
 
-            <button
-              onClick={loadStats}
-              disabled={loadingStats}
-              className="bg-slate-800 text-white rounded-xl px-5 py-3 font-semibold hover:bg-slate-900 transition disabled:opacity-60"
-            >
-              {loadingStats ? "Actualizando..." : "Actualizar datos"}
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={loadStats}
+                disabled={loadingStats}
+                className="bg-slate-800 text-white rounded-xl px-5 py-3 font-semibold hover:bg-slate-900 transition disabled:opacity-60"
+              >
+                {loadingStats ? "Actualizando..." : "Actualizar datos"}
+              </button>
+
+              <button
+                onClick={toggleExamControl}
+                disabled={loadingExamControl}
+                className={`rounded-xl px-5 py-3 font-semibold transition disabled:opacity-60 ${
+                  examActive
+                    ? "bg-red-600 text-white hover:bg-red-700"
+                    : "bg-amber-600 text-white hover:bg-amber-700"
+                }`}
+              >
+                {loadingExamControl
+                  ? "Actualizando..."
+                  : examActive
+                    ? "Desactivar Test Final"
+                    : "Activar Test Final"}
+              </button>
+            </div>
+          </div>
+
+          <div
+            className={`mb-6 rounded-xl border px-4 py-3 text-sm font-semibold ${
+              examActive
+                ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                : "bg-amber-50 border-amber-200 text-amber-700"
+            }`}
+          >
+            Estado del Test Final: {examActive ? "Activo" : "Inactivo"}
           </div>
 
           {error && (
