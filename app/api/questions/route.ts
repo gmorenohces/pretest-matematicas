@@ -1,22 +1,36 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { verifySessionToken } from "@/lib/session";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+type StudentSession = {
+  role: "student";
+  studentId: number;
+  document: string;
+  exp: number;
+  isTeacherPreview?: boolean;
+};
+
+export async function GET(request: NextRequest) {
+  const sessionToken = request.cookies.get("student_session")?.value;
+  const session = verifySessionToken<StudentSession>(sessionToken);
+
+  const isTeacherPreview = Boolean(session?.isTeacherPreview);
+
   const examControl = await prisma.examControl.findUnique({
     where: {
       key: "MAIN",
     },
   });
 
-  if (!examControl?.isActive) {
+  if (!examControl?.isActive && !isTeacherPreview) {
     return NextResponse.json(
       {
         message:
           "El test final aún no está activo. Espere la indicación del docente.",
       },
-      { status: 403 }
+      { status: 403 },
     );
   }
 

@@ -9,6 +9,7 @@ type StudentSession = {
   studentId: number;
   document: string;
   exp: number;
+  isTeacherPreview?: boolean;
 };
 
 type SubmittedAnswer = {
@@ -34,7 +35,7 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  if (!examControl?.isActive) {
+  if (!examControl?.isActive && !session.isTeacherPreview) {
     return NextResponse.json(
       {
         message: "El test final no está activo para recibir respuestas.",
@@ -116,6 +117,18 @@ export async function POST(request: NextRequest) {
   });
 
   const percentage = (score / 20) * 100;
+
+  if (session.isTeacherPreview) {
+    return NextResponse.json({
+      message:
+        "Modo revisión docente: el resultado fue calculado, pero no se guardó en la base de datos.",
+      attemptId: null,
+      score,
+      total: 20,
+      percentage,
+      isTeacherPreview: true,
+    });
+  }
 
   const attempt = await prisma.attempt.create({
     data: {

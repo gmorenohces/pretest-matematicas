@@ -32,13 +32,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const isTeacherPreview = password === process.env.DASHBOARD_PASSWORD;
+
   const examControl = await prisma.examControl.findUnique({
     where: {
       key: "MAIN",
     },
   });
 
-  if (!examControl?.isActive) {
+  if (!examControl?.isActive && !isTeacherPreview) {
     return NextResponse.json(
       {
         message:
@@ -46,6 +48,45 @@ export async function POST(request: NextRequest) {
       },
       { status: 403 },
     );
+  }
+
+  if (isTeacherPreview) {
+    const TEST_DURATION_MINUTES = 30;
+
+    const now = new Date();
+    const expiresAt = new Date(
+      now.getTime() + TEST_DURATION_MINUTES * 60 * 1000,
+    );
+
+    const token = createSessionToken({
+      role: "student",
+      studentId: 0,
+      document,
+      isTeacherPreview: true,
+    });
+
+    const response = NextResponse.json({
+      message: "Ingreso docente en modo revisión.",
+      student: {
+        document,
+      },
+      hasAttempt: false,
+      pretestStartedAt: now,
+      pretestExpiresAt: expiresAt,
+      serverNow: new Date(),
+      testDurationMinutes: TEST_DURATION_MINUTES,
+      isTeacherPreview: true,
+    });
+
+    response.cookies.set("student_session", token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 4,
+      path: "/",
+    });
+
+    return response;
   }
 
   let student = await prisma.student.findUnique({
